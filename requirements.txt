@@ -1,6 +1,8 @@
 # --- UI ---
 streamlit>=1.39.0
 
+python-3.11
+pydub==0.25.1
 # --- Audio input ---
 yt-dlp>=2024.10.0          # download audio from YouTube URLs
 pydub>=0.25.1              # audio handling (needs ffmpeg installed, see FFMPEG_LOCATION in .env)
