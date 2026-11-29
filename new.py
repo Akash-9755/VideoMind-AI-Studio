@@ -11,6 +11,22 @@ from core.rag_engine import ask_question
 from core.summarize import generate_quiz
 from core.vector_store import format_time
 
+import shutil
+import subprocess
+
+with st.expander("System Diagnostics"):
+    for runtime in ["node", "deno", "ffmpeg"]:
+        path = shutil.which(runtime)
+
+        st.write(f"**{runtime}:**", path or "Not installed")
+
+        if path:
+            result = subprocess.run(
+                [runtime, "--version"],
+                capture_output=True,
+                text=True
+            )
+            st.code(result.stdout or result.stderr)
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 st.set_page_config(
