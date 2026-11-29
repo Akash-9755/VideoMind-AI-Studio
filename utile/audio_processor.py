@@ -45,31 +45,39 @@ def configure_ffmpeg():
 
 # ---------------------------------------------------------------- input handling
 def download_youtube_audio(url: str):
-    """Download a YouTube video's audio as WAV. Returns (wav_path, video_id)."""
-    output_path = os.path.join(DOWNLOAD_DIR, "%(title)s.%(ext)s")
+    """Download a YouTube video's audio as WAV."""
+
     ydl_opts = {
         "format": "bestaudio/best",
-        "outtmpl": output_path,
+        "outtmpl": os.path.join(DOWNLOAD_DIR, "%(id)s.%(ext)s"),
         "noplaylist": True,
+        "js_runtimes": {
+            "node": {}
+        },
         "postprocessors": [
             {
                 "key": "FFmpegExtractAudio",
                 "preferredcodec": "wav",
-                "preferredquality": "192",
             }
         ],
-        "quiet": True,
+        "quiet": False,
+        "verbose": True,
+        "no_warnings": False,
     }
+
     ffmpeg_dir = get_ffmpeg_dir()
     if ffmpeg_dir:
         ydl_opts["ffmpeg_location"] = ffmpeg_dir
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)
-        # After FFmpegExtractAudio the final file is always .wav, whatever the source extension was
         filename = os.path.splitext(ydl.prepare_filename(info))[0] + ".wav"
 
     video_id = make_video_id(info.get("id") or url)
+
+    if not os.path.exists(filename):
+        raise FileNotFoundError(f"Downloaded WAV file not found: {filename}")
+
     return filename, video_id
 
 
