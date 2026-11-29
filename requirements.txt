@@ -1,0 +1,25 @@
+# --- UI ---
+streamlit>=1.39.0
+
+# --- Audio input ---
+yt-dlp>=2024.10.0          # download audio from YouTube URLs
+pydub>=0.25.1              # audio handling (needs ffmpeg installed, see FFMPEG_LOCATION in .env)
+
+# --- Transcription ---
+openai-whisper>=20240930   # core/transcriber.py does "import whisper"
+requests>=2.31.0           # Sarvam API calls for Hinglish
+
+# --- LangChain + Gemini ---
+langchain-core>=0.3.0
+langchain-community>=0.3.0       # HuggingFaceEmbeddings
+langchain-text-splitters>=0.3.0
+langchain-google-genai>=2.0.0
+
+# --- RAG: vector store + embeddings ---
+chromadb>=0.5.0
+langchain-chroma>=0.1.4
+sentence-transformers>=3.0.0   # embeddings AND the reranker (cross-encoder)
+rank-bm25>=0.2.2               # keyword search for the hybrid retrieval
+
+# --- Utilities ---
+python-dotenv>=1.0.0       # load API keys from .env
