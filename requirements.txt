@@ -1,6 +1,8 @@
 # --- UI ---
 streamlit>=1.39.0
 
+audioop-lts
+
 
 pydub==0.25.1
 # --- Audio input ---
